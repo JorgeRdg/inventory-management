@@ -35,5 +35,15 @@ recent_transactions = load_json_file('transactions.json')
 # Load purchase orders
 purchase_orders = load_json_file('purchase_orders.json')
 
+# Load suppliers and index their lead times by name. Lead time is a property of
+# the supplier rather than the SKU, so it lives here instead of being duplicated
+# onto every demand forecast record.
+suppliers = load_json_file('suppliers.json')
+SUPPLIER_LEAD_TIMES = {s['name']: s['lead_time_days'] for s in suppliers}
+
+# Submitted restock orders. Mutated in place at runtime and never written back to
+# disk, so this list resets whenever the server process restarts.
+restock_orders = []
+
 # All data is now loaded from JSON files in the data/ directory
 # This allows for easier maintenance and updates of the sample data

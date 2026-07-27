@@ -6,6 +6,7 @@ export default {
     orders: '注文',
     finance: '財務',
     demandForecast: '需要予測',
+    restocking: '補充',
     companyName: '触媒コンポーネンツ',
     subtitle: '在庫管理システム'
   },
@@ -126,6 +127,21 @@ export default {
       status: 'ステータス',
       expectedDelivery: '予定配達日',
       actualDelivery: '実際の配達日'
+    },
+    submittedOrders: '送信済み補充注文',
+    noSubmittedOrders: 'まだ補充注文が送信されていません。',
+    shipmentsCount: '{count}件の出荷',
+    restockTable: {
+      orderNumber: '注文番号',
+      submittedAt: '送信日時',
+      supplier: 'サプライヤー',
+      shipments: '出荷',
+      items: '品目',
+      units: '数量',
+      leadTime: 'リードタイム',
+      expectedDelivery: '予定配達日',
+      totalCost: '合計コスト',
+      status: 'ステータス'
     }
   },
 
@@ -188,6 +204,51 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: '補充',
+    description: '予算内で補充を推奨し、注文を送信します',
+    budget: '予算',
+    budgetHint: 'ドラッグして利用可能な予算を設定してください',
+    fullCoverage: '完全充足',
+    filtersNotApplicable: 'グローバルフィルターは補充推奨には適用されません。',
+    recommendations: '推奨事項',
+    noRecommendations: '補充が必要な品目はありません。',
+    fullyFunded: '予算は予測不足分を完全にカバーしています。',
+    excluded: '推奨から除外',
+    excludedReason: '需要は減少すると予測されているため、補充は推奨されません。',
+    placeOrder: '注文を送信',
+    placing: '注文を送信中...',
+    orderPlaced: '注文{orderNumber}が正常に送信されました。',
+    orderFailed: '注文の送信に失敗しました。もう一度お試しください。',
+    leadTimeDays: '{days}日',
+    summary: {
+      budget: '予算',
+      allocated: '割当済み',
+      unallocated: '未割当',
+      coverage: 'カバー率',
+      lines: '品目数',
+      units: '数量'
+    },
+    table: {
+      sku: 'SKU',
+      itemName: '品目名',
+      supplier: 'サプライヤー',
+      shortfall: '不足数',
+      unitCost: '単価',
+      recommendedQuantity: '推奨数量',
+      lineCost: '品目コスト',
+      leadTime: 'リードタイム',
+      coverage: 'カバー率',
+      status: 'ステータス'
+    },
+    status: {
+      full: '充足',
+      partial: '一部充足',
+      unfunded: '未充足'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: '期間',
@@ -206,7 +267,8 @@ export default {
     backordered: 'バックオーダー',
     inStock: '在庫あり',
     lowStock: '在庫僅少',
-    adequate: '適量'
+    adequate: '適量',
+    submitted: '送信済み'
   },
 
   // Trends
@@ -359,7 +421,14 @@ export default {
     '48V DC Power Supply Unit': '48V DC電源ユニット',
     'USB-C PD 100W Power Supply': 'USB-C PD 100W電源',
     'Battery Backup Power Supply': 'バッテリバックアップ電源',
-    'Adjustable Bench Power Supply': '可変ベンチ電源'
+    'Adjustable Bench Power Supply': '可変ベンチ電源',
+    'Industrial Widget Type A': '産業用ウィジェットタイプA',
+    'Steel Bearing Assembly': 'スチールベアリング組立',
+    'High-Temperature Gasket': '高温ガスケット',
+    'Electric Motor 5HP': '電動モータ5馬力',
+    'Oil Filter Cartridge': 'オイルフィルターカートリッジ',
+    'Pressure Relief Valve': '安全弁',
+    'Logic Controller Board': 'ロジックコントローラーボード'
   },
 
   // Customer Names
