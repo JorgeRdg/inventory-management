@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#0f172a"/>
+  <!-- Stacked-crate motif: one unit on top, two below, matching the slate design system -->
+  <rect x="12" y="7" width="8" height="7" rx="1.5" fill="#e2e8f0"/>
+  <rect x="6" y="17" width="8" height="7" rx="1.5" fill="#64748b"/>
+  <rect x="18" y="17" width="8" height="7" rx="1.5" fill="#64748b"/>
+</svg>
