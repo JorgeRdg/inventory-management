@@ -56,7 +56,7 @@
                     <div class="items-dropdown">
                       <div v-for="(item, idx) in order.items" :key="idx" class="item-entry">
                         <span class="item-name">{{ translateProductName(item.name) }}</span>
-                        <span class="item-meta">{{ t('orders.quantity') }}: {{ item.quantity }} @ {{ currencySymbol }}{{ item.unit_price }}</span>
+                        <span class="item-meta">{{ t('orders.quantity') }}: {{ item.quantity }} @ {{ formatCurrency(item.unit_price, currentCurrency) }}</span>
                       </div>
                     </div>
                   </details>
@@ -68,10 +68,46 @@
                 </td>
                 <td class="col-date">{{ formatDate(order.order_date) }}</td>
                 <td class="col-date">{{ formatDate(order.expected_delivery) }}</td>
-                <td class="col-value"><strong>{{ currencySymbol }}{{ order.total_value.toLocaleString() }}</strong></td>
+                <td class="col-value"><strong>{{ formatCurrency(order.total_value, currentCurrency) }}</strong></td>
               </tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">{{ t('orders.submittedOrders') }} ({{ restockOrders.length }})</h3>
+        </div>
+        <div v-if="restockOrders.length === 0" class="loading">
+          {{ t('orders.noSubmittedOrders') }}
+        </div>
+        <div v-else class="restock-orders-list">
+          <details v-for="order in restockOrders" :key="order.id" class="restock-order-details">
+            <summary class="restock-order-summary">
+              <span class="restock-order-number">{{ order.order_number }}</span>
+              <span class="restock-order-shipments">{{ t('orders.shipmentsCount', { count: order.shipment_count }) }}</span>
+              <span class="restock-order-date">{{ formatDate(order.submitted_at) }}</span>
+              <span :class="['badge', 'success']">{{ t('status.submitted') }}</span>
+              <span class="restock-order-total"><strong>{{ formatCurrency(order.total_cost, currentCurrency) }}</strong></span>
+            </summary>
+            <div class="restock-shipments-dropdown">
+              <div v-for="shipment in order.shipments" :key="shipment.supplier" class="restock-shipment">
+                <div class="restock-shipment-header">
+                  <strong>{{ shipment.supplier }}</strong>
+                  <span>{{ t('restocking.leadTimeDays', { days: shipment.lead_time_days }) }}</span>
+                  <span>{{ formatDate(shipment.expected_delivery) }}</span>
+                  <span>{{ formatCurrency(shipment.shipment_cost, currentCurrency) }}</span>
+                </div>
+                <div class="restock-shipment-lines">
+                  <div v-for="line in shipment.lines" :key="line.item_sku" class="restock-line">
+                    <span class="item-name">{{ translateProductName(line.item_name) }}</span>
+                    <span class="item-meta">{{ t('orders.quantity') }}: {{ line.recommended_quantity }} &mdash; {{ formatCurrency(line.line_cost, currentCurrency) }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </div>
@@ -79,22 +115,21 @@
 </template>
 
 <script>
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { api } from '../api'
 import { useFilters } from '../composables/useFilters'
 import { useI18n } from '../composables/useI18n'
+import { formatCurrency } from '../utils/currency'
 
 export default {
   name: 'Orders',
   setup() {
     const { t, currentCurrency, translateProductName, translateCustomerName } = useI18n()
 
-    const currencySymbol = computed(() => {
-      return currentCurrency.value === 'JPY' ? '¥' : '$'
-    })
     const loading = ref(true)
     const error = ref(null)
     const orders = ref([])
+    const restockOrders = ref([])
 
     // Use shared filters
     const {
@@ -129,6 +164,16 @@ export default {
       loadOrders()
     })
 
+    // Restock orders are a wholly separate fetch and do not react to global filters:
+    // their status ("Submitted") isn't one of the four filter-bar status options.
+    const loadRestockOrders = async () => {
+      try {
+        restockOrders.value = await api.getRestockOrders()
+      } catch (err) {
+        console.error('Failed to load restock orders:', err)
+      }
+    }
+
     const getOrdersByStatus = (status) => {
       return orders.value.filter(order => order.status === status)
     }
@@ -153,17 +198,22 @@ export default {
       })
     }
 
-    onMounted(loadOrders)
+    onMounted(() => {
+      loadOrders()
+      loadRestockOrders()
+    })
 
     return {
       t,
+      currentCurrency,
       loading,
       error,
       orders,
+      restockOrders,
       getOrdersByStatus,
       getOrderStatusClass,
       formatDate,
-      currencySymbol,
+      formatCurrency,
       translateProductName,
       translateCustomerName
     }
@@ -275,5 +325,89 @@ export default {
 .item-meta {
   font-size: 0.813rem;
   color: #64748b;
+}
+
+/* Submitted restock orders */
+.restock-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.restock-order-details {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.875rem 1rem;
+}
+
+.restock-order-summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: #0f172a;
+  font-size: 0.875rem;
+}
+
+.restock-order-summary::-webkit-details-marker {
+  display: none;
+}
+
+.restock-order-summary::before {
+  content: '▶';
+  display: inline-block;
+  font-size: 0.75rem;
+  color: #3b82f6;
+  transition: transform 0.2s;
+}
+
+.restock-order-details[open] .restock-order-summary::before {
+  transform: rotate(90deg);
+}
+
+.restock-order-number {
+  font-weight: 700;
+  min-width: 130px;
+}
+
+.restock-order-shipments,
+.restock-order-date {
+  color: #64748b;
+}
+
+.restock-order-total {
+  margin-left: auto;
+}
+
+.restock-shipments-dropdown {
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.restock-shipment-header {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+  color: #0f172a;
+  margin-bottom: 0.375rem;
+}
+
+.restock-shipment-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-left: 1rem;
+}
+
+.restock-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
 }
 </style>

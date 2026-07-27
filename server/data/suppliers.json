@@ -1,0 +1,38 @@
+[
+  {
+    "name": "FilterMax Inc",
+    "lead_time_days": 7
+  },
+  {
+    "name": "Widget World Inc",
+    "lead_time_days": 8
+  },
+  {
+    "name": "Gasket Solutions Ltd",
+    "lead_time_days": 9
+  },
+  {
+    "name": "PowerGrid Services",
+    "lead_time_days": 10
+  },
+  {
+    "name": "TechSolutions Inc",
+    "lead_time_days": 11
+  },
+  {
+    "name": "Industrial Supply Co",
+    "lead_time_days": 12
+  },
+  {
+    "name": "Precision Calibration Inc",
+    "lead_time_days": 12
+  },
+  {
+    "name": "Valve Systems Corp",
+    "lead_time_days": 13
+  },
+  {
+    "name": "MotorTech Solutions",
+    "lead_time_days": 14
+  }
+]

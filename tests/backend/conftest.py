@@ -21,6 +21,18 @@ def client():
         yield test_client
 
 
+@pytest.fixture(autouse=True)
+def _isolate_restock_orders():
+    """restock_orders is a module-level list shared with main.py via
+    `from mock_data import restock_orders`. Restore it in place (slice
+    assignment) after each test so POSTs in one test don't leak into the next.
+    """
+    import mock_data
+    saved = list(mock_data.restock_orders)
+    yield
+    mock_data.restock_orders[:] = saved
+
+
 @pytest.fixture
 def sample_inventory_item():
     """Sample inventory item for testing."""

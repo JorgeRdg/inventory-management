@@ -13,6 +13,9 @@ Use the Task tool with these specialized subagents for appropriate tasks:
   - Examples: Creating components, fixing reactivity issues, performance optimization, complex state management
   - **MANDATORY RULE: ANY time you need to create or significantly modify a .vue file, you MUST delegate to vue-expert**
 - **code-reviewer**: Use after writing significant code to review quality and best practices
+- **debugger**: Use to investigate runtime errors, read stack traces, and get a root-cause diagnosis with a suggested patch
+  - Examples: Vue template crashes, Pydantic validation errors, 422/500 responses, filters returning empty data
+  - Read-only — it diagnoses and proposes the fix; you apply it
 - **Explore**: Use for understanding codebase structure, searching for patterns, or answering questions about how components work
 - **general-purpose**: Use for complex multi-step tasks or when other agents don't fit
 
@@ -54,6 +57,10 @@ npm install && npm run dev
 - `GET /api/dashboard/summary` - All filters
 - `GET /api/demand`, `/api/backlog` - No filters
 - `GET /api/spending/*` - Summary, monthly, categories, transactions
+- `GET /api/suppliers` - Restocking suppliers with delivery lead times
+- `GET /api/restock/recommendations` - Budget-constrained restock plan (query param: `budget`)
+- `POST /api/restock/orders` - Submit a restock order for a budget
+- `GET /api/restock/orders`, `/api/restock/orders/{id}` - Submitted restock orders
 
 ## Common Issues
 1. Use unique keys in v-for (not `index`) - use `sku`, `month`, etc.
@@ -61,6 +68,7 @@ npm install && npm run dev
 3. Update Pydantic models when changing JSON data structure
 4. Inventory filters don't support month (no time dimension)
 5. Revenue goals: $800K/month single, $9.6M YTD all months
+6. Restock orders (`restock_orders` in `server/mock_data.py`) are in-memory only and reset whenever the server process restarts, same as every other mutable list in this app
 
 ## File Locations
 - Views: `client/src/views/*.vue`
@@ -74,3 +82,6 @@ npm install && npm run dev
 - Status: green/blue/yellow/red
 - Charts: Custom SVG, CSS Grid for layouts
 - No emojis in UI
+
+## Code Style
+- Always document non-obvious logic changes with comments

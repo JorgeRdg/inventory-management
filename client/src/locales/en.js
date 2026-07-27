@@ -6,6 +6,7 @@ export default {
     orders: 'Orders',
     finance: 'Finance',
     demandForecast: 'Demand Forecast',
+    restocking: 'Restocking',
     companyName: 'Catalyst Components',
     subtitle: 'Inventory Management System'
   },
@@ -126,6 +127,21 @@ export default {
       status: 'Status',
       expectedDelivery: 'Expected Delivery',
       actualDelivery: 'Actual Delivery'
+    },
+    submittedOrders: 'Submitted Restock Orders',
+    noSubmittedOrders: 'No restock orders submitted yet.',
+    shipmentsCount: '{count} shipments',
+    restockTable: {
+      orderNumber: 'Order Number',
+      submittedAt: 'Submitted',
+      supplier: 'Supplier',
+      shipments: 'Shipments',
+      items: 'Items',
+      units: 'Units',
+      leadTime: 'Lead Time',
+      expectedDelivery: 'Expected Delivery',
+      totalCost: 'Total Cost',
+      status: 'Status'
     }
   },
 
@@ -188,6 +204,51 @@ export default {
     }
   },
 
+  // Restocking
+  restocking: {
+    title: 'Restocking',
+    description: 'Recommend and place restock orders within a budget',
+    budget: 'Budget',
+    budgetHint: 'Drag to set your available budget',
+    fullCoverage: 'Full coverage',
+    filtersNotApplicable: 'Global filters do not apply to restocking recommendations.',
+    recommendations: 'Recommendations',
+    noRecommendations: 'No items need restocking.',
+    fullyFunded: 'Budget fully covers the forecasted shortfall.',
+    excluded: 'Excluded from recommendations',
+    excludedReason: 'Demand is forecasted to decrease, so no restock is recommended.',
+    placeOrder: 'Place Order',
+    placing: 'Placing order...',
+    orderPlaced: 'Order {orderNumber} placed successfully.',
+    orderFailed: 'Failed to place order. Please try again.',
+    leadTimeDays: '{days} days',
+    summary: {
+      budget: 'Budget',
+      allocated: 'Allocated',
+      unallocated: 'Unallocated',
+      coverage: 'Coverage',
+      lines: 'Lines',
+      units: 'Units'
+    },
+    table: {
+      sku: 'SKU',
+      itemName: 'Item Name',
+      supplier: 'Supplier',
+      shortfall: 'Shortfall',
+      unitCost: 'Unit Cost',
+      recommendedQuantity: 'Recommended Qty',
+      lineCost: 'Line Cost',
+      leadTime: 'Lead Time',
+      coverage: 'Coverage',
+      status: 'Status'
+    },
+    status: {
+      full: 'Full',
+      partial: 'Partial',
+      unfunded: 'Not Funded'
+    }
+  },
+
   // Filters
   filters: {
     timePeriod: 'Time Period',
@@ -206,7 +267,8 @@ export default {
     backordered: 'Backordered',
     inStock: 'In Stock',
     lowStock: 'Low Stock',
-    adequate: 'Adequate'
+    adequate: 'Adequate',
+    submitted: 'Submitted'
   },
 
   // Trends
